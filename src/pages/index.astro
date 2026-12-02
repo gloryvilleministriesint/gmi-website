@@ -152,7 +152,7 @@ const steps = [
       </div>
       <div class="about__media" data-reveal="right">
         <span class="about__halo" aria-hidden="true"></span>
-        <div class="about__img about__img--cutout"><span class="about__arch" aria-hidden="true"></span><img src="/images/photos/pastors-cutout.webp" alt="Pastor Samuel Bodunde and Pastor Ifeoluwa Bodunde" loading="lazy" /></div>
+        <div class="about__img about__img--cutout"><span class="about__arch" aria-hidden="true"></span><img class="cutout--full" src="/images/photos/pastor-samuel-cutout.webp" alt="Pastor Samuel Bodunde" loading="lazy" /></div>
         <div class="about__badge">
           <span class="about__badge-icon"><Icon name="clock" size={18} /></span>
           <span><strong>{site.services.map((s) => `${s.day.slice(0, 3)} ${s.time}`).join(' · ')}</strong>Service times</span>
@@ -409,6 +409,7 @@ const steps = [
   .about__img--cutout img { position: absolute; left: 50%; bottom: 0; height: 104%; width: auto; max-width: none; transform: translateX(-50%);
     -webkit-mask-image: linear-gradient(180deg, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, #000 86%, transparent 100%);
     filter: drop-shadow(0 14px 22px rgba(10, 15, 38, 0.18)); }
+  .about__img--cutout img.cutout--full { width: 100%; height: auto; }
   .about__badge { position: absolute; left: -36px; bottom: 40px; display: flex; align-items: center; gap: 12px; padding: 14px 18px; background: var(--white); border-radius: var(--r-card); box-shadow: var(--shadow-md); font-size: 0.8125rem; color: var(--ink-3); animation: floaty 6s ease-in-out infinite; }
   .about__badge strong { display: block; color: var(--blue-900); font-size: 0.9375rem; }
   .about__badge-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--gold-100); color: var(--gold-700); }
