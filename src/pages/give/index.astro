@@ -21,6 +21,36 @@ const failMessage = giving.onlineGiving
     introPlaceholder="[Short introduction to giving at GMI, with a scripture if the church wishes]"
   />
 
+  {hasBank && (
+    <section class="section accounts-section" aria-labelledby="acct-h">
+      <div class="container">
+        <div class="accounts-head">
+          <p class="eyebrow">Give by bank transfer</p>
+          <h2 id="acct-h">Our <strong>church accounts</strong></h2>
+          <p class="accounts-lead">Choose the account for what you are giving to, then tap <b>Copy</b> to paste the account number into your banking app.</p>
+        </div>
+        <div class="accounts">
+          {accounts.map((a, i) => (
+            <article class:list={['acct', i === 0 ? 'acct--dark' : 'acct--light']}>
+              <img class="acct__mark" src={i === 0 ? '/images/brand/gmi-mark-dark.webp' : '/images/brand/gmi-mark.webp'} alt="" aria-hidden="true" />
+              <div class="acct__top">
+                <span class="acct__icon" aria-hidden="true"><Icon name={i === 0 ? 'coins' : 'church'} size={22} /></span>
+                <p class="acct__purpose">{a.purpose}</p>
+              </div>
+              <p class="acct__label">Account number</p>
+              <p class="acct__num">{a.accountNumber}</p>
+              <dl class="acct__meta">
+                <div><dt>Bank</dt><dd>{a.bank}</dd></div>
+                <div><dt>Account name</dt><dd>{a.accountName}</dd></div>
+              </dl>
+              <button type="button" class="acct__copy" data-copy={a.accountNumber} aria-label={`Copy ${a.bank} account number ${a.accountNumber}`}><Icon name="copy" size={16} /><span>Copy</span></button>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
   <section class="section" data-giving>
     <div class="container">
       <form class="give-form" action="/api/give" method="post" data-form data-fail={failMessage}>
@@ -103,20 +133,7 @@ const failMessage = giving.onlineGiving
                 <li>
                   <Icon name="landmark" size={18} />
                   {hasBank ? (
-                    <div class="bank">
-                      <span>Bank transfer</span>
-                      {accounts.map((a) => (
-                        <div class="bank__acct">
-                          {a.purpose && <p class="bank__purpose">{a.purpose}</p>}
-                          <dl>
-                            {a.bank && <><dt>Bank</dt><dd>{a.bank}</dd></>}
-                            {a.accountName && <><dt>Account name</dt><dd>{a.accountName}</dd></>}
-                            <dt>Account number</dt>
-                            <dd class="bank__num">{a.accountNumber}<button type="button" class="copy" data-copy={a.accountNumber} aria-label={`Copy ${a.bank} account number`}><Icon name="copy" size={14} /><span>Copy</span></button></dd>
-                          </dl>
-                        </div>
-                      ))}
-                    </div>
+                    <span>Bank transfer: <a href="#acct-h">see our church accounts</a></span>
                   ) : (
                     <span>Bank transfer: <span class="ph">[account details to be supplied by GMI]</span></span>
                   )}
@@ -173,6 +190,37 @@ const failMessage = giving.onlineGiving
   .ways { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
   .ways li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink); }
   .ways li > :global(svg) { flex: none; margin-top: 3px; color: var(--ink-2); }
+
+  .accounts-section { padding-bottom: 0; }
+  .accounts-head { max-width: 640px; margin-bottom: var(--s-6); }
+  .accounts-lead { color: var(--ink-2); margin: var(--s-3) 0 0; }
+  .accounts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+  .acct { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: clamp(24px, 3vw, 36px); border-radius: 20px; min-height: 300px; }
+  .acct--dark { color: var(--white); background:
+      radial-gradient(70% 90% at 100% 0%, rgba(217, 166, 58, 0.38), transparent 60%),
+      radial-gradient(60% 80% at 0% 100%, rgba(53, 80, 200, 0.55), transparent 65%),
+      linear-gradient(135deg, #111a44, #0a0f26); box-shadow: 0 24px 50px -24px rgba(10, 15, 38, 0.7); }
+  .acct--light { color: var(--blue-900); background:
+      radial-gradient(70% 90% at 100% 0%, rgba(217, 166, 58, 0.18), transparent 60%), #fffdf8;
+      border: 1.5px solid rgba(217, 166, 58, 0.55); box-shadow: 0 24px 50px -30px rgba(17, 26, 68, 0.35); }
+  .acct__mark { position: absolute; right: -18px; bottom: -14px; width: 170px; opacity: 0.08; pointer-events: none; }
+  .acct__top { display: flex; align-items: center; gap: 12px; margin-bottom: var(--s-6); }
+  .acct__icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--gold-500); color: var(--blue-950); flex: none; }
+  .acct__purpose { margin: 0; font-weight: 800; font-size: 1.0625rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .acct--dark .acct__purpose { color: #eac06a; }
+  .acct--light .acct__purpose { color: var(--gold-700); }
+  .acct__label { margin: 0 0 4px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
+  .acct__num { margin: 0 0 var(--s-5); font-size: clamp(2rem, 1.4rem + 2.2vw, 2.75rem); font-weight: 800; letter-spacing: 0.06em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .acct__meta { display: grid; grid-template-columns: auto 1fr; gap: var(--s-5); margin: 0 0 var(--s-6); }
+  .acct__meta div { min-width: 0; }
+  .acct__meta dt { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.65; margin-bottom: 2px; }
+  .acct__meta dd { margin: 0; font-weight: 700; font-size: 1.0625rem; }
+  .acct__copy { position: relative; align-self: flex-start; margin-top: auto; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: var(--r-btn); border: 0; font: inherit; font-weight: 700; cursor: pointer; transition: transform 0.2s var(--ease), background 0.2s var(--ease); }
+  .acct__copy:hover { transform: translateY(-2px); }
+  .acct--dark .acct__copy { background: var(--gold-500); color: var(--blue-950); }
+  .acct--light .acct__copy { background: var(--blue-900); color: var(--white); }
+  .acct__copy:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; }
+  @media (max-width: 820px) { .accounts { grid-template-columns: 1fr; } .acct { min-height: 0; } }
   .bank__acct { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
   .bank__purpose { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-700); }
   .bank dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 8px 0 0; font-size: var(--fs-small); }
