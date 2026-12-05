@@ -16,7 +16,7 @@ const format = formatOf(m);
     <div class="img-slot img-slot--dark mcard__thumb">
       {thumb ? <img src={thumb} alt="" loading="lazy" /> : <span class="img-label"><Icon name="video" />Thumbnail</span>}
       {meta === 'full' && <span class="mcard__format">{format}</span>}
-      {meta === 'full' && <span class:list={['mcard__time', { ph: !d.duration }]}>{d.duration ?? '[mm:ss]'}</span>}
+      {meta === 'full' && (d.duration || d.sample) && <span class:list={['mcard__time', { ph: !d.duration }]}>{d.duration ?? '[mm:ss]'}</span>}
     </div>
     <p class="mcard__series">{d.series ?? 'Standalone'}</p>
     <H class="mcard__title">{d.title}</H>
@@ -24,7 +24,7 @@ const format = formatOf(m);
   <p class="mcard__meta">
     {meta === 'full' ? (
       <>
-        <span class:list={{ ph: !d.speaker }}>{d.speaker ?? '[Speaker]'}</span>
+        {(d.speaker || d.sample) && <span class:list={{ ph: !d.speaker }}>{d.speaker ?? '[Speaker]'}</span>}
         {d.topics[0] && <span>{d.topics[0]}</span>}
         <span class:list={{ ph: d.sample }}>{d.sample ? '[Date]' : longDate(d.date)}</span>
       </>

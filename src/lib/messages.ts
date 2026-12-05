@@ -12,7 +12,7 @@ export async function getMessages() {
 }
 
 export const hasVideo = (m: Message) => m.data.youtube !== undefined;
-export const hasAudio = (m: Message) => m.data.audio !== undefined;
+export const hasAudio = (m: Message) => m.data.audio !== undefined || m.data.telegram !== undefined;
 export const formatOf = (m: Message) => (hasVideo(m) ? 'Video' : hasAudio(m) ? 'Audio' : 'Message');
 
 /** YouTube video id from a full URL, a short link or a bare id. */

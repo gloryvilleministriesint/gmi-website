@@ -73,7 +73,16 @@ const scriptures = d.scripture.length ? d.scripture : d.sample ? ['[Scripture re
         <div class="player player--audio" data-panel="audio" hidden={video}>
           {d.audio
             ? <audio controls preload="none" src={d.audio} aria-label={`Audio: ${d.title}`}></audio>
-            : <div class="audio-ph"><span class="audio-ph__btn" aria-hidden="true"><Icon name="play" size={18} /></span><span class="ph">Audio player: hosted audio file</span><span class="ph">[mm:ss]</span></div>}
+            : d.telegram ? (
+              <div class="tg">
+                {d.artwork && <img class="tg__art" src={d.artwork} alt="" />}
+                <div class="tg__body">
+                  <p class="tg__k"><Icon name="headphones" size={16} />Audio message</p>
+                  <p class="tg__t">Listen to or download this message on our Telegram channel.</p>
+                  <a class="btn btn--gold" href={d.telegram} target="_blank" rel="noopener"><Icon name="telegram" size={18} />Listen on Telegram</a>
+                </div>
+              </div>
+            ) : <div class="audio-ph"><span class="audio-ph__btn" aria-hidden="true"><Icon name="play" size={18} /></span><span class="ph">Audio player: hosted audio file</span><span class="ph">[mm:ss]</span></div>}
         </div>
       )}
 
@@ -87,6 +96,7 @@ const scriptures = d.scripture.length ? d.scripture : d.sample ? ['[Scripture re
         </p>
         <div class="actions">
           {d.audio && <a class="btn btn--outline btn--sm" href={d.audio} download><Icon name="download" size={16} />Download audio</a>}
+          {!d.audio && d.telegram && <a class="btn btn--outline btn--sm" href={d.telegram} target="_blank" rel="noopener"><Icon name="download" size={16} />Download on Telegram</a>}
           {d.notesFile && <a class="btn btn--outline btn--sm" href={d.notesFile} download><Icon name="file-text" size={16} />Download notes</a>}
           <button type="button" class="btn btn--outline btn--sm" data-share={pageUrl} data-title={d.title}><Icon name="share-2" size={16} /><span data-share-label>Share</span></button>
         </div>
@@ -98,7 +108,9 @@ const scriptures = d.scripture.length ? d.scripture : d.sample ? ['[Scripture re
     <div class="container narrow body">
       <div>
         <p class="eyebrow">Message summary</p>
-        {d.summary ? <p class="summary">{d.summary}</p> : <p class="summary ph">[Summary of the message]</p>}
+        {d.summary ? <p class="summary">{d.summary}</p>
+          : d.sample ? <p class="summary ph">[Summary of the message]</p>
+          : <p class="summary">{`${series ? `Part ${part} of the ${series.name} series. ` : ''}A message by ${d.speaker ?? 'GMI'}, ${longDate(d.date)}.`}</p>}
 
         {scriptures.length > 0 && (
           <>
@@ -189,6 +201,13 @@ const scriptures = d.scripture.length ? d.scripture : d.sample ? ['[Scripture re
   .player :global(iframe) { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
   .player--audio { padding: var(--s-5); }
   .player--audio audio { width: 100%; }
+  .player--audio:has(.tg) { padding: 0; overflow: hidden; }
+  .tg { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
+  .tg__art { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; display: block; }
+  .tg__body { padding: var(--s-6); }
+  .tg__k { display: flex; align-items: center; gap: 8px; margin: 0 0 var(--s-3); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-300, #eac06a); }
+  .tg__t { margin: 0 0 var(--s-5); color: rgba(255, 255, 255, 0.82); }
+  @media (max-width: 720px) { .tg { grid-template-columns: 1fr; } }
   .audio-ph { display: flex; align-items: center; gap: var(--s-4); }
   .audio-ph span:last-child { margin-left: auto; }
   .audio-ph__btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--gold-500); color: var(--blue-950); }

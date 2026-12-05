@@ -40,6 +40,8 @@ const messages = defineCollection({
     series: z.string().optional(),
     youtube: z.string().optional(),
     audio: z.string().optional(),
+    // Post on the church's Telegram channel (t.me/gloryvilleglobal/N) where the audio can be played or downloaded
+    telegram: z.string().url().optional(),
     topics: z.array(z.string()).default([]),
     scripture: z.array(z.string()).default([]),
     summary: z.string().optional(),

@@ -39,7 +39,7 @@ const featuredId = featured && youtubeId(featured.data.youtube);
             {featured.data.artwork || featuredId
               ? <img src={featured.data.artwork ?? `https://i.ytimg.com/vi/${featuredId}/hqdefault.jpg`} alt="" />
               : <span class="img-label"><Icon name="video" />Featured message thumbnail</span>}
-            <span class="play" aria-hidden="true"><Icon name="play" size={22} /></span>
+            {(hasVideo(featured) || !featured.data.artwork) && <span class="play" aria-hidden="true"><Icon name="play" size={22} /></span>}
           </a>
           <div>
             <p class="featured__chips">
@@ -47,7 +47,7 @@ const featuredId = featured && youtubeId(featured.data.youtube);
               {featured.data.sample && <span class="chip chip--sample">Sample</span>}
             </p>
             <h2 class="featured__title"><a href={`/library/messages/${featured.id}`}>{featured.data.title}</a></h2>
-            {featured.data.summary ? <p class="featured__summary">{featured.data.summary}</p> : <p class="featured__summary ph">[Short summary of the featured message]</p>}
+            {featured.data.summary ? <p class="featured__summary">{featured.data.summary}</p> : featured.data.sample ? <p class="featured__summary ph">[Short summary of the featured message]</p> : <p class="featured__summary">The latest message from {featured.data.speaker ?? 'GMI'}{featured.data.series ? `, part of the ${featured.data.series} series` : ''}.</p>}
             <p class="featured__meta">
               <span class:list={{ ph: featured.data.sample || !featured.data.speaker }}>{featured.data.sample || !featured.data.speaker ? '[Speaker]' : featured.data.speaker}</span>
               {featured.data.series && <span> · {featured.data.series}</span>}
