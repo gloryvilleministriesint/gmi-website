@@ -7,10 +7,6 @@ import giving from '../../data/giving.json';
 const cats = giving.categories;
 const accounts = (giving.bankAccounts ?? []).filter((a) => a.accountNumber);
 const hasBank = accounts.length > 0;
-const currencyLabel = giving.currency.symbol || giving.currency.code;
-const failMessage = giving.onlineGiving
-  ? 'Sorry, we could not start your payment just now. Nothing has been charged. Please try again, or use one of the other ways to give.'
-  : 'Online giving is not open yet. Nothing has been charged. Please give in person during a service or by bank transfer, as shown on this page.';
 ---
 <Base title="Giving & Partnership" description="Give tithes, offerings, partnership and seed sowing to Gloryville Ministries International, Ibadan.">
   <PageHero
@@ -53,14 +49,13 @@ const failMessage = giving.onlineGiving
 
   <section class="section" data-giving>
     <div class="container">
-      <form class="give-form" action="/api/give" method="post" data-form data-fail={failMessage}>
+      <form class="give-form" action="/api/give" method="post" data-form data-fail="Sorry, we could not send your details just now. Please try again, or email the church office.">
         <div class="step-head">
           <h2 class="h3" id="cat-h">1. Choose what you are giving</h2>
           <ol class="steps" aria-label="Giving steps">
             <li class="is-done">Category</li>
-            <li class="is-current" aria-current="step">Details</li>
-            <li>Payment</li>
-            <li>Confirmation</li>
+            <li class="is-current" aria-current="step">Your details</li>
+            <li>Send to the church</li>
           </ol>
         </div>
 
@@ -83,14 +78,28 @@ const failMessage = giving.onlineGiving
               <p class="eyebrow eyebrow--plain">2. Your details</p>
               <h2 class="h3 details__title">Giving to <span data-cat-name>{cats[0].name}</span></h2>
 
-              <div class="field">
-                <label for="g-amount">Amount</label>
-                <div class="amount">
-                  <span class:list={['amount__cur', { ph: !currencyLabel }]} aria-hidden={currencyLabel ? undefined : 'true'}>{currencyLabel || '[Currency]'}</span>
-                  <input class="input" id="g-amount" name="amount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="0.00" required />
+              <div class="form-grid">
+                <div class="field">
+                  <label for="g-currency">Currency</label>
+                  <select class="input" id="g-currency" name="currency" required>
+                    <option value="NGN">₦ Naira (NGN)</option>
+                    <option value="USD">$ US dollars (USD)</option>
+                    <option value="GBP">£ British pounds (GBP)</option>
+                    <option value="EUR">€ Euros (EUR)</option>
+                    <option value="Other">Another currency (say which in your note)</option>
+                  </select>
+                  <p class="field-error" aria-live="polite"></p>
                 </div>
-                <p class="field-error" aria-live="polite"></p>
+                <div class="field">
+                  <label for="g-amount">Amount <span class="opt">(optional)</span></label>
+                  <div class="amount">
+                    <span class="amount__cur" data-cur-symbol aria-hidden="true">₦</span>
+                    <input class="input" id="g-amount" name="amount" type="number" inputmode="decimal" min="1" step="0.01" placeholder="0.00" />
+                  </div>
+                  <p class="field-error" aria-live="polite"></p>
+                </div>
               </div>
+              <p class="cur-note" data-cur-note>For naira, you can transfer straight away to the accounts above. Send this form if you would like the church to know about your gift.</p>
               <div class="form-grid">
                 <div class="field">
                   <label for="g-name">Full name</label>
@@ -99,21 +108,30 @@ const failMessage = giving.onlineGiving
                 </div>
                 <div class="field">
                   <label for="g-email">Email address</label>
-                  <p class="hint" id="g-email-hint">For your giving receipt</p>
+                  <p class="hint" id="g-email-hint">So the church can reply to you</p>
                   <input class="input" id="g-email" name="email" type="email" autocomplete="email" aria-describedby="g-email-hint" required />
                   <p class="field-error" aria-live="polite"></p>
                 </div>
               </div>
               <div class="field">
+                <label for="g-phone">Phone or WhatsApp <span class="opt">(optional)</span></label>
+                <input class="input" id="g-phone" name="phone" type="tel" autocomplete="tel" />
+              </div>
+              <div class="field">
                 <label for="g-note">Note <span class="opt">(optional)</span></label>
-                <textarea id="g-note" name="note" placeholder="For example, a partnership reference"></textarea>
+                <textarea id="g-note" name="note" placeholder="For example: I would like to give in pounds from the UK. Please send me the details."></textarea>
               </div>
               <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <div class="form-actions">
-                <button class="btn btn--primary" type="submit">Continue to payment <Icon name="arrow-right" size={18} /></button>
+                <button class="btn btn--primary" type="submit">Send to the church <Icon name="send" size={18} /></button>
               </div>
               <p class="form-alert" role="alert"></p>
-              <p class="small secure"><Icon name="lock" size={14} />You will complete payment on a secure page from the church's payment provider.</p>
+              <p class="small secure"><Icon name="mail" size={14} />Your details go only to the church office, which will reply by email. Nothing is charged here.</p>
+            </div>
+            <div class="form-success" tabindex="-1">
+              <span class="form-success__icon"><Icon name="check" size={24} /></span>
+              <h3 class="h3">Thank you, your details have been sent.</h3>
+              <p data-success-text>The church office will reply by email. God bless you as you give.</p>
             </div>
           </div>
 
@@ -133,7 +151,20 @@ const failMessage = giving.onlineGiving
                 <li>
                   <Icon name="landmark" size={18} />
                   {hasBank ? (
-                    <span>Bank transfer: <a href="#acct-h">see our church accounts</a></span>
+                    <div class="bank">
+                      <span>Bank transfer</span>
+                      {accounts.map((a) => (
+                        <div class="bank__acct">
+                          {a.purpose && <p class="bank__purpose">{a.purpose}</p>}
+                          <dl>
+                            {a.bank && <><dt>Bank</dt><dd>{a.bank}</dd></>}
+                            {a.accountName && <><dt>Account name</dt><dd>{a.accountName}</dd></>}
+                            <dt>Account number</dt>
+                            <dd class="bank__num">{a.accountNumber}<button type="button" class="copy" data-copy={a.accountNumber} aria-label={`Copy ${a.bank} account number`}><Icon name="copy" size={14} /><span>Copy</span></button></dd>
+                          </dl>
+                        </div>
+                      ))}
+                    </div>
                   ) : (
                     <span>Bank transfer: <span class="ph">[account details to be supplied by GMI]</span></span>
                   )}
@@ -169,6 +200,7 @@ const failMessage = giving.onlineGiving
 
   .layout { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--s-6); align-items: start; }
   .details .form-body { display: flex; flex-direction: column; gap: var(--s-4); }
+  .is-sent .details .form-body, .details.is-sent .form-body { display: none; }
   .eyebrow--plain::before { display: none; }
   .eyebrow--plain { color: var(--ink-2); margin-bottom: 0; }
   .details__title { margin-bottom: var(--s-2); }
@@ -192,6 +224,7 @@ const failMessage = giving.onlineGiving
   .ways li > :global(svg) { flex: none; margin-top: 3px; color: var(--ink-2); }
 
   .accounts-section { padding-bottom: 0; }
+  .cur-note { margin: -6px 0 var(--s-5); padding: 12px 14px; border-radius: 10px; background: var(--stone, #f5f6fa); font-size: var(--fs-small); color: var(--ink-2); }
   .accounts-head { max-width: 640px; margin-bottom: var(--s-6); }
   .accounts-lead { color: var(--ink-2); margin: var(--s-3) 0 0; }
   .accounts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
@@ -262,6 +295,26 @@ const failMessage = giving.onlineGiving
     if (pre) { pre.checked = true; select(pre); }
     radios.forEach((r) => r.addEventListener('change', () => select(r)));
   }
+
+  // Currency: symbol in the amount box, and a note on what happens next.
+  const cur = document.querySelector<HTMLSelectElement>('#g-currency');
+  const sym = document.querySelector<HTMLElement>('[data-cur-symbol]');
+  const curNote = document.querySelector<HTMLElement>('[data-cur-note]');
+  const successText = document.querySelector<HTMLElement>('[data-success-text]');
+  const SYMBOLS: Record<string, string> = { NGN: '₦', USD: '$', GBP: '£', EUR: '€', Other: '' };
+  const updateCur = () => {
+    if (!cur) return;
+    const naira = cur.value === 'NGN';
+    if (sym) { sym.textContent = SYMBOLS[cur.value] ?? ''; sym.hidden = !SYMBOLS[cur.value]; }
+    if (curNote) curNote.textContent = naira
+      ? 'For naira, you can transfer straight away to the accounts above. Send this form if you would like the church to know about your gift.'
+      : 'Giving from outside Nigeria? Send this form and the church office will reply by email with how to give in your currency.';
+    if (successText) successText.textContent = naira
+      ? 'The church office will reply by email. God bless you as you give.'
+      : 'The church office will reply by email with how to give in your currency. God bless you as you give.';
+  };
+  cur?.addEventListener('change', updateCur);
+  updateCur();
 
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
     const label = btn.querySelector('span');

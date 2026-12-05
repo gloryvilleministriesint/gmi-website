@@ -1,0 +1,25 @@
+// Cloudflare Worker settings for the church site (Worker name: gmi-website).
+// Cloudflare builds with `npm run build` and deploys with `npx wrangler deploy`, which reads this file.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "gmi-website",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*"]
+  },
+  // Form emails go through Cloudflare Email Routing to this verified address only.
+  // Turned on once Email Routing is enabled on the church domain and the address below is verified:
+  // "send_email": [
+  //   { "name": "MAILER", "destination_address": "gloryvillechristiancenter01@gmail.com" }
+  // ],
+  "vars": {
+    "EMAIL_TO": "gloryvillechristiancenter01@gmail.com",
+    // Must be an address on the church's domain, which has Email Routing turned on in Cloudflare.
+    "EMAIL_FROM": "website@gloryvilleministriesint.org"
+  },
+  "observability": { "enabled": true }
+}
