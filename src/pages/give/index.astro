@@ -5,8 +5,8 @@ import Icon from '../../components/Icon.astro';
 import giving from '../../data/giving.json';
 
 const cats = giving.categories;
-const bank = giving.bankTransfer;
-const hasBank = Boolean(bank.accountNumber);
+const accounts = (giving.bankAccounts ?? []).filter((a) => a.accountNumber);
+const hasBank = accounts.length > 0;
 const currencyLabel = giving.currency.symbol || giving.currency.code;
 const failMessage = giving.onlineGiving
   ? 'Sorry, we could not start your payment just now. Nothing has been charged. Please try again, or use one of the other ways to give.'
@@ -105,13 +105,17 @@ const failMessage = giving.onlineGiving
                   {hasBank ? (
                     <div class="bank">
                       <span>Bank transfer</span>
-                      <dl>
-                        {bank.bank && <><dt>Bank</dt><dd>{bank.bank}</dd></>}
-                        {bank.accountName && <><dt>Account name</dt><dd>{bank.accountName}</dd></>}
-                        <dt>Account number</dt>
-                        <dd class="bank__num">{bank.accountNumber}<button type="button" class="copy" data-copy={bank.accountNumber}><Icon name="copy" size={14} /><span>Copy</span></button></dd>
-                      </dl>
-                      {bank.reference && <p class="small">{bank.reference}</p>}
+                      {accounts.map((a) => (
+                        <div class="bank__acct">
+                          {a.purpose && <p class="bank__purpose">{a.purpose}</p>}
+                          <dl>
+                            {a.bank && <><dt>Bank</dt><dd>{a.bank}</dd></>}
+                            {a.accountName && <><dt>Account name</dt><dd>{a.accountName}</dd></>}
+                            <dt>Account number</dt>
+                            <dd class="bank__num">{a.accountNumber}<button type="button" class="copy" data-copy={a.accountNumber} aria-label={`Copy ${a.bank} account number`}><Icon name="copy" size={14} /><span>Copy</span></button></dd>
+                          </dl>
+                        </div>
+                      ))}
                     </div>
                   ) : (
                     <span>Bank transfer: <span class="ph">[account details to be supplied by GMI]</span></span>
@@ -169,6 +173,8 @@ const failMessage = giving.onlineGiving
   .ways { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
   .ways li { display: flex; gap: 12px; align-items: flex-start; color: var(--ink); }
   .ways li > :global(svg) { flex: none; margin-top: 3px; color: var(--ink-2); }
+  .bank__acct { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+  .bank__purpose { margin: 0; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-700); }
   .bank dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 8px 0 0; font-size: var(--fs-small); }
   .bank dt { color: var(--ink-3); }
   .bank dd { margin: 0; font-weight: 600; }
