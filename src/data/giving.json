@@ -37,6 +37,13 @@
   "onlineGiving": false,
   "bankAccounts": [
     {
+      "purpose": "Tithes and offerings",
+      "bank": "Stanbic IBTC",
+      "accountName": "Gloryville Ministries International",
+      "accountNumber": "0080193110",
+      "note": "For tithes and offerings."
+    },
+    {
       "purpose": "Church projects and special meetings",
       "bank": "First Bank",
       "accountName": "Gloryville Ministries International",
