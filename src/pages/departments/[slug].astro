@@ -134,7 +134,9 @@ const actPh = !d.activities.length;
         <a class="link-arrow" href="/library/gallery">Open the gallery <Icon name="arrow-right" /></a>
       </div>
       <div class="media">
-        <div class="img-slot img-slot--dark media__main"><span class="img-label"><Icon name="video" />Video: department highlight</span></div>
+        <div class="img-slot img-slot--dark media__main">{d.video
+          ? <video src={d.video} poster={d.image} controls muted loop playsinline preload="metadata" aria-label={`${d.name} Department at work`}></video>
+          : <span class="img-label"><Icon name="video" />Video: department highlight</span>}</div>
         {[0, 1, 2, 3].map((i) => (
           <div class:list={['img-slot', { 'img-slot--warm': i === 0 || i === 3 }]}>
             {d.photos?.[i] ? <img src={d.photos[i].src} alt={d.photos[i].alt} loading="lazy" /> : <span class="img-label"><Icon name="image" />Photo</span>}
@@ -294,6 +296,7 @@ const actPh = !d.activities.length;
     .pager { grid-template-columns: minmax(0, 1fr); }
     .pager__link--next { text-align: left; }
   }
+  .media__main video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 </style>
 
 <script>

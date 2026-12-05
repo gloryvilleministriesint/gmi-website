@@ -79,7 +79,7 @@ const experience = [
   { icon: 'users', title: 'Connect', text: 'Our official channels', href: '/library/connect' },
 ];
 
-const featureSlugs = ['music-and-arts', 'media-and-publicity', 'children', 'ushering-and-protocol'];
+const featureSlugs = ['music-and-arts', 'media-and-publicity', 'technical', 'setup'];
 const features = featureSlugs.map((slug) => departments.find((d) => d.slug === slug)).filter((d): d is (typeof departments)[number] => Boolean(d));
 const splitName = (name: string) => {
   const words = name.split(' ');
@@ -255,14 +255,11 @@ const steps = [
             <article class:list={['feature', { 'feature--offset': i % 2 === 1 }]} data-reveal>
               <a class="feature__media zoom-media" href={`/departments/${d.slug}`} tabindex="-1" aria-hidden="true">
                 <div class:list={['img-slot', { 'img-slot--warm': i % 3 === 1 }]}>
-                  {d.image ? <img src={d.image} alt="" loading="lazy" /> : <span class="img-label"><Icon name="image" />Photograph: {d.name}</span>}
+                  {d.video
+                    ? <><img src={d.image} alt="" loading="lazy" /><video src={d.video} poster={d.image} autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></>
+                    : d.image ? <img src={d.image} alt="" loading="lazy" /> : <span class="img-label"><Icon name="image" />Photograph: {d.name}</span>}
                 </div>
               </a>
-              {isMedia && (
-                <a class="feature__play ping" href="/library/live" aria-label="Watch services live">
-                  <span><Icon name="play" size={22} /></span>
-                </a>
-              )}
               <h3 class="feature__title"><a href={`/departments/${d.slug}`}>{n.light} <strong>{n.bold}</strong></a></h3>
               {d.summary ? <p>{d.summary}</p> : <p class="ph">[One or two sentences about the department]</p>}
               <a class="link-arrow" href={`/departments/${d.slug}`}>{isMedia ? 'Explore Media and Publicity' : `Explore ${d.name}`} <Icon name="arrow-right" /></a>
@@ -471,7 +468,9 @@ const steps = [
   .feature--offset { margin-top: 140px; }
   .feature--offset.rv { transform: translateY(60px); }
   .feature__media { display: block; border-radius: var(--r-panel); margin-bottom: var(--s-5); }
-  .feature__media .img-slot { aspect-ratio: 5 / 4; border-radius: var(--r-panel); }
+  .feature__media .img-slot { aspect-ratio: 4 / 5; border-radius: var(--r-panel); }
+  .feature__media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (prefers-reduced-motion: reduce) { .feature__media video { display: none; } }
   .feature__play { position: absolute; left: 50%; top: 0; z-index: 1; width: 76px; height: 76px; margin: calc((100% * 0.8) / 2 - 38px) 0 0 -38px; text-decoration: none; }
   .feature__play > span { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--gold-500); color: var(--blue-950); box-shadow: var(--shadow-md); transition: transform 0.25s var(--ease); }
   .feature__play:hover > span { transform: scale(1.08); }

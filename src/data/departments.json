@@ -52,27 +52,29 @@
     "slug": "media-and-publicity",
     "name": "Media and Publicity",
     "icon": "megaphone",
-    "summary": "",
+    "summary": "Cameras, screens, livestreams and social media, so GMI reaches people in the room and far beyond it.",
     "intro": "",
     "description": [],
     "meets": "",
     "contact": "",
     "responsibilities": [],
     "activities": [],
-    "image": ""
+    "image": "/images/photos/dept-media.webp",
+    "video": "/videos/dept-media.mp4"
   },
   {
     "slug": "technical",
     "name": "Technical",
     "icon": "sliders-horizontal",
-    "summary": "",
+    "summary": "Sound, lighting and stage equipment, set up and run so every service and meeting goes smoothly.",
     "intro": "",
     "description": [],
     "meets": "",
     "contact": "",
     "responsibilities": [],
     "activities": [],
-    "image": ""
+    "image": "/images/photos/dept-technical.webp",
+    "video": "/videos/dept-technical.mp4"
   },
   {
     "slug": "ushering-and-protocol",
@@ -91,14 +93,15 @@
     "slug": "setup",
     "name": "Setup",
     "icon": "layout-panel-top",
-    "summary": "",
+    "summary": "Chairs, stage and venue made ready before the doors open, at church and at every programme.",
     "intro": "",
     "description": [],
     "meets": "",
     "contact": "",
     "responsibilities": [],
     "activities": [],
-    "image": ""
+    "image": "/images/photos/dept-setup.webp",
+    "video": "/videos/dept-setup.mp4"
   },
   {
     "slug": "welfare-and-registration",
